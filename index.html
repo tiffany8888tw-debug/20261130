@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>同分母分數大冒險：拆解三大迷思關卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (DM Sans digits + Noto Sans TC Chinese) */
+      --font-headline: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans TC', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 3. Shared foundation tokens */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error-bg: #fee2e2;
+      --focus: var(--primary);
+
+      /* Visual illustration named tokens */
+      --crust-fill: #f6c478;
+      --crust-stroke: #b86f18;
+      --pancake-fill: #ffe8ad;
+      --scallion-dot: #2f855a;
+      --slice-pink-soft: #fad4eb;
+      --slice-grape-soft: #e5daf5;
+      --slice-sky-soft: #cceeff;
+      --marble-gold: #f59e0b;
+      --waffle-empty: #f8eef8;
+      --waffle-filled: #f080c0;
+      --secondary-soft: #ede4f7;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      background-color: var(--background);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h2.section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .label-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .tabular-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticker Cards & Panels */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card.shadow-sky { box-shadow: var(--shadow-sky); }
+    .card.shadow-grape { box-shadow: var(--shadow-grape); }
+
+    .well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    /* Badges & Tags (Pills) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+
+    .tag-grape {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .status-pill.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .status-pill.warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .status-pill.err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Buttons (Pills + Bouncy Pop) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Segmented Pills / Preset Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chip:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+    }
+    .chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Inputs with always-visible label above */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .pill-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .pill-input.small-num {
+      width: 72px;
+    }
+
+    /* Range slider styling */
+    input[type="range"].sticker-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      cursor: pointer;
+    }
+    input[type="range"].sticker-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 3px solid var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+    }
+
+    /* Stacked Math Fractions */
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2em;
+      vertical-align: middle;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .mixed .whole {
+      font-size: 1.25em;
+      color: var(--secondary);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 0 0.15em;
+    }
+    .frac .num {
+      border-bottom: 2.5px solid var(--on-surface);
+      padding: 0 0.25em 2px 0.25em;
+      color: var(--primary);
+    }
+    .frac .den {
+      padding: 2px 0.25em 0 0.25em;
+      color: var(--on-surface);
+    }
+    .frac.lg { font-size: 1.35rem; }
+    .mixed.lg .whole { font-size: 1.75rem; }
+
+    /* Progress Bar & Station Map */
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 3px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    .station-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .station-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .station-card:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink);
+    }
+    .station-card.completed {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Lab Grid Layouts (Asymmetric 2-col on desktop) */
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Station 1: Pancake SVG Grid & Waffle Trays */
+    .pancake-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 140px;
+    }
+    .pancake-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      background: transparent;
+      border: none;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .pancake-item:hover {
+      transform: var(--pop-scale);
+    }
+    .pancake-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+    }
+    .pancake-item.sliced .pancake-caption {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .waffle-trays {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--space-md);
+    }
+    .waffle-tray {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .waffle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 52px);
+      gap: 8px;
+    }
+    .waffle-cell {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      border: 2.5px solid var(--outline);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .waffle-cell:hover { transform: var(--pop-scale); }
+    .waffle-cell.filled {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Station 2: Pizza Carry Tray & Scaffold Rows */
+    .pizza-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      min-height: 120px;
+    }
+    .ingredient-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .scaffold-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .inline-eq {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+
+    /* Station 3: Snail Race & Marble Pack */
+    .race-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .snail-track-row {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr) 90px;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .track-bar-wrap {
+      height: 26px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .track-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      transition: width 1.1s var(--ease-out);
+    }
+    .track-bar-fill.fill-pink { background: var(--data-1); }
+    .track-bar-fill.fill-sky { background: var(--data-3); }
+    .track-bar-fill.fill-grape { background: var(--data-2); }
+
+    .snail-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-md);
+    }
+    .snail-choice-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .snail-choice-card:hover { transform: var(--lift); }
+    .snail-choice-card.selected {
+      border-color: var(--primary);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .marble-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 34px);
+      gap: 8px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+    .marble-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: 2px dashed var(--outline-variant);
+      background: var(--surface-container);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .marble-dot.filled-pink {
+      background: var(--primary);
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-pink);
+      transform: scale(1.05);
+    }
+    .marble-dot.filled-grape {
+      background: var(--secondary);
+      border: 2px solid var(--secondary);
+      box-shadow: var(--shadow-grape);
+      transform: scale(1.05);
+    }
+    .marble-dot.filled-extra {
+      background: var(--tertiary);
+      border: 2px solid var(--tertiary);
+      box-shadow: var(--shadow-sky);
+      transform: scale(1.08);
+    }
+
+    /* Station 4: Detective Error Hunt */
+    .equation-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .eq-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .eq-chip:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .eq-chip.caught {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .eq-chip.safe {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 700;
+      display: none;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .feedback-box.show { display: flex; }
+    .feedback-box.ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .feedback-box.hint {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .feedback-box.err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Summary & Rules */
+    .summary-badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .badge-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+    }
+    .badge-tile.earned {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+    .badge-icon-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-tile.earned .badge-icon-ring {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Myth comparison card */
+    .myth-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      gap: var(--space-md);
+    }
+    .myth-panel.show {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .lab-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-xl);
+      }
+      .hero-panel {
+        padding: var(--space-lg);
+        border-radius: var(--rounded);
+      }
+      .snail-track-row {
+        grid-template-columns: 72px minmax(0, 1fr) 74px;
+      }
+      .marble-grid {
+        grid-template-columns: repeat(5, 30px);
+        gap: 6px;
+      }
+      .marble-dot {
+        width: 30px;
+        height: 30px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & MISSION TRACKER -->
+    <header class="hero-panel">
+      <div class="btn-row">
+        <span class="badge">
+          <i data-lucide="sparkles" aria-hidden="true" width="16" height="16"></i>
+          四年級上學期・康軒第九單元 N-4-5
+        </span>
+        <span class="tag-grape">同分母分數補救與探索基地</span>
+      </div>
+
+      <div>
+        <h1 class="display">同分母分數<em>大冒險</em>：拆解三大迷思關卡</h1>
+        <p class="lede">
+          剛升上四年級，分數從「不到 1 塊」變成了「好幾塊又多一點」！一起透過切蔥油餅、拼披薩、陪蝸牛賽跑與小偵探抓錯，把最容易搞混的三個觀念變成你的拿手強項。
+        </p>
+      </div>
+
+      <div class="well">
+        <div class="section-header" style="margin-bottom: var(--space-sm);">
+          <span class="label-text">冒險進度追蹤（自動儲存）</span>
+          <span id="overall-progress-label" class="label-text tabular-num">已完成 0 / 4 個關卡</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="overall-progressbar">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+
+        <nav class="station-nav" aria-label="冒險關卡導覽" style="margin-top: var(--space-md);">
+          <a href="#station-1" class="station-card" id="nav-card-1">
+            <span class="label-text">關卡 1・N-4-5-S02</span>
+            <strong>蔥油餅切切樂</strong>
+            <span class="status-pill" id="nav-status-1">待挑戰</span>
+          </a>
+          <a href="#station-2" class="station-card" id="nav-card-2">
+            <span class="label-text">關卡 2・N-4-5-S04</span>
+            <strong>披薩滿額進位</strong>
+            <span class="status-pill" id="nav-status-2">待挑戰</span>
+          </a>
+          <a href="#station-3" class="station-card" id="nav-card-3">
+            <span class="label-text">關卡 3・N-4-5-S07</span>
+            <strong>賽跑與彈珠包</strong>
+            <span class="status-pill" id="nav-status-3">待挑戰</span>
+          </a>
+          <a href="#station-4" class="station-card" id="nav-card-4">
+            <span class="label-text">關卡 4・綜合驗證</span>
+            <strong>數學小偵探抓錯</strong>
+            <span class="status-pill" id="nav-status-4">待挑戰</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- STATION 1: MIXED <-> IMPROPER FRACTIONS -->
+    <section id="station-1" aria-labelledby="s1-title">
+      <div class="section-header">
+        <div>
+          <span class="tag-grape">關卡一・拆穿「隱形整數」迷思</span>
+          <h2 class="section-title" id="s1-title" style="margin-top: var(--space-xs);">
+            整數 3 藏著幾個 1/5？動手<em>切開</em>蔥油餅就知道
+          </h2>
+          <p class="prose">
+            很多人看到 <span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">4</span><span class="den">5</span></span></span> 會誤以為只有「4 個 <span class="frac"><span class="num">1</span><span class="den">5</span></span>」，忘記前面的整數 <strong>3</strong> 其實是 3 張還沒切開的完整大蔥油餅！
+          </p>
+        </div>
+        <span class="status-pill" id="s1-badge-pill">關卡 1：進行中</span>
+      </div>
+
+      <div class="lab-split">
+        <!-- Interactive Lab 1A -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom: 0;">
+            <h3 class="subhead">視覺實驗室：蔥油餅切切樂</h3>
+            <div class="chip-group" role="group" aria-label="預設題目">
+              <button type="button" class="chip active" id="s1-preset-0" onclick="applyPancakePreset(3, 4, 5, 0)">課本題 3又4/5</button>
+              <button type="button" class="chip" id="s1-preset-1" onclick="applyPancakePreset(6, 1, 7, 1)">魔王題 6又1/7</button>
+              <button type="button" class="chip" id="s1-preset-2" onclick="applyPancakePreset(2, 3, 4, 2)">鬆餅題 2又3/4</button>
+            </div>
+          </div>
+
+          <!-- Custom Controls -->
+          <div class="card-grid" style="gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="s1-whole-range">整數部分（完整幾張餅）：<span id="s1-whole-val" class="tabular-num">3</span> 張</label>
+              <input type="range" class="sticker-range" id="s1-whole-range" min="1" max="6" value="3" oninput="onPancakeWholeSlider(this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s1-den-range">分母（1 張切幾等分）：<span id="s1-den-val" class="tabular-num">5</span> 份</label>
+              <input type="range" class="sticker-range" id="s1-den-range" min="2" max="8" value="5" oninput="onPancakeDenSlider(this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s1-num-range">分子（旁邊多幾片）：<span id="s1-num-val" class="tabular-num">4</span> 片</label>
+              <input type="range" class="sticker-range" id="s1-num-range" min="1" max="4" value="4" oninput="onPancakeNumSlider(this.value)">
+            </div>
+          </div>
+
+          <p class="label-text" style="margin: 0;">點擊下方的「完整蔥油餅」把它切開，或按一鍵全切：</p>
+          <div class="pancake-gallery" id="pancake-gallery" aria-live="polite"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="sliceAllPancakes()">
+              <i data-lucide="scissors" aria-hidden="true" width="18" height="18"></i>
+              喀擦！全部切開
+            </button>
+            <button type="button" class="btn btn-outline" onclick="resetPancakeSlices()">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
+              回復整張狀態
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Equation Bridge -->
+        <div class="card shadow-sky">
+          <h3 class="subhead">單位分數累加計數器</h3>
+          <div class="well" id="s1-live-summary" style="display: grid; gap: var(--space-sm);">
+            <!-- Populated by JS -->
+          </div>
+          <div class="well" style="background: var(--surface-container-low); border: 2px dashed var(--outline-variant);">
+            <span class="label-text">為什麼不是只有分子的個數？</span>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: var(--label-size);" id="s1-myth-note">
+              如果只看旁邊的 4 片，就等於把前面 3 張完整的蔥油餅當作空氣了！每切開 1 張，就會多出 5 個 1/5 喔。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 1B: Scaffolding Question 1 (Waffle Coloring) -->
+      <div class="card shadow-grape" style="margin-top: var(--space-lg);">
+        <div class="btn-row" style="justify-content: space-between;">
+          <span class="badge">過關任務 1・具體圖像階梯</span>
+          <span class="label-text">補救節點 N-4-5-S02</span>
+        </div>
+        <h3 class="subhead">動手塗色與填填看：媽媽的烤鬆餅</h3>
+        <p class="prose">
+          媽媽烤了鬆餅，每盤鬆餅有 4 塊（每塊是 <span class="frac"><span class="num">1</span><span class="den">4</span></span> 盤）。桌上有 <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span> 盤鬆餅。
+        </p>
+
+        <div class="well">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <span class="label-text">第 1 步：點擊鬆餅格子，塗出 2 又 3/4 盤鬆餅</span>
+            <span class="status-pill" id="waffle-count-pill">已塗色：0 塊（目標 11 塊）</span>
+          </div>
+          <div class="waffle-trays" id="waffle-trays">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+
+        <div class="card-grid" style="gap: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="s1-q-two">第 2 步：盤子 A 和盤子 B 共有幾個 1/4 盤？</label>
+            <input type="number" id="s1-q-two" class="pill-input small-num" min="0" max="20" inputmode="numeric">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="s1-q-total">第 3 步：全部塗色合起來，共有幾個 1/4 盤？</label>
+            <input type="number" id="s1-q-total" class="pill-input small-num" min="0" max="20" inputmode="numeric">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="s1-q-imp-num">第 4 步：寫成假分數是多少盤？（分子 / 分母）</label>
+            <div class="btn-row">
+              <input type="number" id="s1-q-imp-num" class="pill-input small-num" min="0" max="30" inputmode="numeric" aria-label="假分數分子">
+              <span style="font-weight: 900;">/</span>
+              <input type="number" id="s1-q-imp-den" class="pill-input small-num" min="1" max="20" inputmode="numeric" aria-label="假分數分母">
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkStation1()">
+            <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+            檢查關卡 1 答案
+          </button>
+          <button type="button" class="btn btn-quiet" onclick="clearWaffles()">重設鬆餅塗色</button>
+        </div>
+
+        <div class="feedback-box" id="s1-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- STATION 2: LIKE-DENOMINATOR ADDITION & CARRYING -->
+    <section id="station-2" aria-labelledby="s2-title">
+      <div class="section-header">
+        <div>
+          <span class="tag-grape">關卡二・消滅「混血分數」與「分母相加」</span>
+          <h2 class="section-title" id="s2-title" style="margin-top: var(--space-xs);">
+            滿額就<em>進位</em>！為什麼分母永遠不變？
+          </h2>
+          <p class="prose">
+            前測有超過九成同學在「外婆做果醬」跌倒：有人把分母相加寫成 <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">8</span><span class="den">9</span></span></span>，有人停在 <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">8</span><span class="den">3</span></span></span> 沒進位！用披薩拼盤把滿 1 整塊的切片打包起來吧。
+          </p>
+        </div>
+        <span class="status-pill" id="s2-badge-pill">關卡 2：進行中</span>
+      </div>
+
+      <!-- Myth Buster Button + Visual -->
+      <div class="card shadow-sky" style="margin-bottom: var(--space-lg);">
+        <div class="btn-row" style="justify-content: space-between;">
+          <div>
+            <h3 class="subhead" style="margin-bottom: 2px;">迷思放大鏡：如果把分母相加（3 + 3 + 3 = 9），披薩會發生什麼事？</h3>
+            <p class="label-text" style="margin: 0;">點擊按鈕比較 1/3 塊披薩與 1/9 塊披薩的大小差異</p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleMythPanel()" id="myth-toggle-btn">
+            <i data-lucide="search" aria-hidden="true" width="18" height="18"></i>
+            <span id="myth-toggle-label">展開比較圖</span>
+          </button>
+        </div>
+        <div class="myth-panel" id="myth-panel">
+          <div style="display: flex; align-items: center; gap: var(--space-md);">
+            <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
+              <circle cx="42" cy="42" r="36" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"></circle>
+              <path d="M42,42 L42,6 A36,36 0 0,1 73.17,60 Z" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"></path>
+            </svg>
+            <div>
+              <strong style="color: var(--primary);">原本一片是 1/3 塊</strong>
+              <p class="label-text" style="margin: 4px 0 0 0;">每塊切 3 等分，大口又滿足！</p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-md);">
+            <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
+              <circle cx="42" cy="42" r="36" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"></circle>
+              <path d="M42,42 L42,6 A36,36 0 0,1 65.14,14.42 Z" fill="var(--error)" stroke="var(--surface-container-low)" stroke-width="2"></path>
+            </svg>
+            <div>
+              <strong style="color: var(--error);">錯把分母相加變成 1/9 塊</strong>
+              <p class="label-text" style="margin: 4px 0 0 0;">切成 9 等分突然縮水成一小口，規格全亂了！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 2A: Pizza Carry Machine -->
+      <div class="card">
+        <div class="section-header" style="margin-bottom: 0;">
+          <h3 class="subhead">視覺實驗室：披薩拼盤進位機</h3>
+          <div class="chip-group" role="group" aria-label="加法情境選擇">
+            <button type="button" class="chip active" id="s2-sc-0" onclick="selectCarryScenario(0)">前測果醬 2又1/3 + 2/3 + 5/3</button>
+            <button type="button" class="chip" id="s2-sc-1" onclick="selectCarryScenario(1)">課本鮮奶茶 1又4/5 + 2又3/5</button>
+            <button type="button" class="chip" id="s2-sc-2" onclick="selectCarryScenario(2)">鬆餅派對 1又3/6 + 2又5/6</button>
+          </div>
+        </div>
+
+        <div class="ingredient-row" id="s2-ingredients-view" aria-live="polite">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="s2-step1-btn" onclick="carryStepCombineWholes()">
+            1. 整數先集合
+          </button>
+          <button type="button" class="btn btn-secondary" id="s2-step2-btn" onclick="carryStepCombineSlices()" disabled>
+            2. 分數切片放進拼盤
+          </button>
+          <button type="button" class="btn btn-primary" id="s2-step3-btn" onclick="carryPackOneWhole()" disabled>
+            <i data-lucide="package-plus" aria-hidden="true" width="18" height="18"></i>
+            <span id="s2-pack-label">3. 滿額進位！打包換 1 整塊</span>
+          </button>
+          <button type="button" class="btn btn-quiet" onclick="resetCarryMachine()">重玩一次</button>
+        </div>
+
+        <div class="well" id="s2-result-tray">
+          <!-- Live result tray rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Task 2B: Scaffolding Question 2 -->
+      <div class="card shadow-grape" style="margin-top: var(--space-lg);">
+        <div class="btn-row" style="justify-content: space-between;">
+          <span class="badge">過關任務 2・半具體階梯</span>
+          <span class="label-text">補救節點 N-4-5-S04</span>
+        </div>
+        <h3 class="subhead">分數積木 4 步驟拼組卡：<span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">3</span><span class="den">6</span></span></span> + <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">5</span><span class="den">6</span></span></span> = ?</h3>
+        <p class="prose">跟著步驟小精靈拆解算式，就不會卡在混血分數了！</p>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="scaffold-step">
+            <span class="step-badge">1</span>
+            <div class="inline-eq">
+              <div class="field-group">
+                <label class="field-label" for="s2-q-step1">步驟 1（整數合體）：1 + 2 =</label>
+                <input type="number" id="s2-q-step1" class="pill-input small-num" min="0" max="20" inputmode="numeric">
+              </div>
+            </div>
+          </div>
+
+          <div class="scaffold-step">
+            <span class="step-badge">2</span>
+            <div class="inline-eq">
+              <div class="field-group">
+                <label class="field-label" for="s2-q-step2-num">步驟 2（分數合體）：3/6 + 5/6 的分子是多少？（分母維持 6）</label>
+                <div class="btn-row">
+                  <input type="number" id="s2-q-step2-num" class="pill-input small-num" min="0" max="30" inputmode="numeric">
+                  <span style="font-weight: 900;">/ 6</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scaffold-step">
+            <span class="step-badge">3</span>
+            <div class="inline-eq">
+              <div class="field-group">
+                <label class="field-label" for="s2-q-step3-whole">步驟 3（變身進位）：8/6 裡面有 1 個整數 6/6，換成整數</label>
+                <input type="number" id="s2-q-step3-whole" class="pill-input small-num" min="0" max="10" inputmode="numeric">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s2-q-step3-rem">還剩下幾個 1/6？</label>
+                <div class="btn-row">
+                  <input type="number" id="s2-q-step3-rem" class="pill-input small-num" min="0" max="10" inputmode="numeric">
+                  <span style="font-weight: 900;">/ 6</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scaffold-step">
+            <span class="step-badge">4</span>
+            <div class="inline-eq">
+              <div class="field-group">
+                <label class="field-label" for="s2-q-final-whole">步驟 4（大團圓）：最後總和的整數部分</label>
+                <input type="number" id="s2-q-final-whole" class="pill-input small-num" min="0" max="20" inputmode="numeric">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s2-q-final-num">分子部分（分母為 6）</label>
+                <div class="btn-row">
+                  <input type="number" id="s2-q-final-num" class="pill-input small-num" min="0" max="20" inputmode="numeric">
+                  <span style="font-weight: 900;">/ 6</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkStation2()">
+            <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+            檢查關卡 2 答案
+          </button>
+        </div>
+
+        <div class="feedback-box" id="s2-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- STATION 3: WORD PROBLEMS (SNAIL RACE & MARBLE PACKS) -->
+    <section id="station-3" aria-labelledby="s3-title">
+      <div class="section-header">
+        <div>
+          <span class="tag-grape">關卡三・破解生活題語意陷阱</span>
+          <h2 class="section-title" id="s3-title" style="margin-top: var(--space-xs);">
+            跑得越<em>快</em>時間越少！線段與彈珠包雙向轉換
+          </h2>
+          <p class="prose">
+            看到「比甲快」就用加法？看到「7/10 包」不知幾顆？先用賽跑線段圖看穿時間關係，再打開 10 顆裝彈珠盒！
+          </p>
+        </div>
+        <span class="status-pill" id="s3-badge-pill">關卡 3：進行中</span>
+      </div>
+
+      <div class="card-grid">
+        <!-- Lab 3A: Snail Race -->
+        <div class="card">
+          <span class="badge">任務 3A・時間倒流線段圖</span>
+          <h3 class="subhead">蝸牛跑步賽：誰花「最多」時間？</h3>
+          <p class="prose">
+            甲蝸牛花 <span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span> 小時，乙比甲<strong>快</strong> <span class="frac"><span class="num">3</span><span class="den">4</span></span> 小時，丙花的時間是乙的 <strong>2 倍</strong>。
+          </p>
+
+          <div class="well">
+            <span class="field-label">思考陷阱：乙比甲「快」3/4 小時，算乙的時間要用哪一種？</span>
+            <div class="chip-group" style="margin-top: var(--space-sm);">
+              <button type="button" class="chip" id="snail-guess-add" onclick="guessSnailOp('add')">用加法（時間變多）</button>
+              <button type="button" class="chip" id="snail-guess-sub" onclick="guessSnailOp('sub')">用減法（時間變少）</button>
+            </div>
+            <div class="feedback-box" id="snail-op-feedback" style="margin-top: var(--space-sm);" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="race-stage">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="label-text">賽跑時間線段（0 小時 ～ 2 小時 1/4）</span>
+              <button type="button" class="btn btn-primary" onclick="runSnailRace()">
+                <i data-lucide="play" aria-hidden="true" width="18" height="18"></i>
+                播放時間線段動畫
+              </button>
+            </div>
+
+            <div class="snail-track-row">
+              <strong style="color: var(--primary);">甲蝸牛</strong>
+              <div class="track-bar-wrap">
+                <div class="track-bar-fill fill-pink" id="bar-snail-a"></div>
+              </div>
+              <span class="label-text tabular-num" id="time-snail-a">1又3/4 小時</span>
+            </div>
+
+            <div class="snail-track-row">
+              <strong style="color: var(--on-surface);">乙蝸牛</strong>
+              <div class="track-bar-wrap">
+                <div class="track-bar-fill fill-sky" id="bar-snail-b"></div>
+              </div>
+              <span class="label-text tabular-num" id="time-snail-b">？小時</span>
+            </div>
+
+            <div class="snail-track-row">
+              <strong style="color: var(--secondary);">丙蝸牛</strong>
+              <div class="track-bar-wrap">
+                <div class="track-bar-fill fill-grape" id="bar-snail-c"></div>
+              </div>
+              <span class="label-text tabular-num" id="time-snail-c">？小時</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">點選花「最多」時間的蝸牛：</span>
+            <div class="snail-choice-grid" style="margin-top: var(--space-sm);">
+              <button type="button" class="snail-choice-card" id="snail-pick-a" onclick="pickSlowestSnail('a')">
+                <strong>甲蝸牛</strong>
+                <span class="label-text">1 又 3/4 小時</span>
+              </button>
+              <button type="button" class="snail-choice-card" id="snail-pick-b" onclick="pickSlowestSnail('b')">
+                <strong>乙蝸牛</strong>
+                <span class="label-text">1 小時</span>
+              </button>
+              <button type="button" class="snail-choice-card" id="snail-pick-c" onclick="pickSlowestSnail('c')">
+                <strong>丙蝸牛</strong>
+                <span class="label-text">2 小時</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 3B: Marble Pack (Discrete vs Continuous) -->
+        <div class="card shadow-sky">
+          <span class="badge">任務 3B・離散量單位轉換</span>
+          <h3 class="subhead">彈珠一包 10 顆：包和顆怎麼換？</h3>
+          <p class="prose">
+            彈珠 1 包有 10 顆。小斐有 <span class="frac"><span class="num">7</span><span class="den">10</span></span> 包，阿杰比小斐多 <span class="frac"><span class="num">1</span><span class="den">10</span></span> 包，請問兩人各有幾顆？
+          </p>
+
+          <div class="well" style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="marble-fei-slider">探索「包」與「顆」的對應（拖動小斐的包數）：<span id="marble-fei-readout" class="tabular-num">7/10 包 = 7 顆</span></label>
+              <input type="range" class="sticker-range" id="marble-fei-slider" min="1" max="9" value="7" oninput="onMarbleSlider(this.value)">
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-lg);">
+              <div>
+                <span class="label-text">小斐的彈珠盒（10 顆裝）</span>
+                <div class="marble-grid" id="marble-box-fei" style="margin-top: var(--space-xs);"></div>
+              </div>
+              <div>
+                <span class="label-text" id="marble-jie-label">阿杰的彈珠盒（多 1/10 包）</span>
+                <div class="marble-grid" id="marble-box-jie" style="margin-top: var(--space-xs);"></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-quiet" onclick="resetMarbleToProblem()">回復題目條件（小斐 7/10 包）</button>
+          </div>
+
+          <div class="btn-row" style="align-items: end;">
+            <div class="field-group">
+              <label class="field-label" for="s3-q-fei">小斐有幾顆？</label>
+              <input type="number" id="s3-q-fei" class="pill-input small-num" min="0" max="20" inputmode="numeric">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s3-q-jie">阿杰有幾顆？</label>
+              <input type="number" id="s3-q-jie" class="pill-input small-num" min="0" max="20" inputmode="numeric">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="checkStation3()">
+              <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+              檢查關卡 3 全部答案
+            </button>
+          </div>
+
+          <div class="feedback-box" id="s3-feedback" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATION 4: DETECTIVE ERROR HUNT -->
+    <section id="station-4" aria-labelledby="s4-title">
+      <div class="section-header">
+        <div>
+          <span class="tag-grape">關卡四・抽象符號與後設驗證</span>
+          <h2 class="section-title" id="s4-title" style="margin-top: var(--space-xs);">
+            數學小<em>偵探</em>：抓出算式裡的小錯誤！
+          </h2>
+          <p class="prose">
+            換你當老師！以下三則筆記本算式都藏著前測最常犯的錯。先點擊算式裡寫錯的那一塊，再幫同學算出正確答案。
+          </p>
+        </div>
+        <span class="status-pill" id="s4-badge-pill">關卡 4：0 / 3 案破獲</span>
+      </div>
+
+      <div style="display: grid; gap: var(--space-lg);">
+        <!-- Detective Case 1: Subtraction Borrowing (Source Question 3) -->
+        <div class="card">
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="badge">偵探案件 1・減法借位陷阱</span>
+            <span class="status-pill" id="case-1-pill">未破案</span>
+          </div>
+          <p class="prose">
+            小強寫著：「哥哥有 <span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">4</span><span class="den">7</span></span></span> 公升可樂，弟弟比哥哥少 <span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">6</span><span class="den">7</span></span></span> 公升，所以弟弟有：」
+          </p>
+          <span class="label-text">第 1 步：點擊小強算式中「寫錯」的那一塊！</span>
+          <div class="equation-chips" role="group" aria-label="案件 1 算式區塊">
+            <button type="button" class="eq-chip" onclick="catchErrorChip(1, 'start', this)">3 又 4/7 − 1 又 6/7</button>
+            <span>=</span>
+            <button type="button" class="eq-chip" onclick="catchErrorChip(1, 'wholes', this)">(3 − 1)</button>
+            <span>+</span>
+            <button type="button" class="eq-chip" id="c1-target-chip" onclick="catchErrorChip(1, 'swap', this)">(6/7 − 4/7)</button>
+            <span>=</span>
+            <button type="button" class="eq-chip" onclick="catchErrorChip(1, 'res', this)">2 又 2/7 公升</button>
+          </div>
+          <div class="feedback-box" id="c1-catch-fb" role="status" aria-live="polite"></div>
+
+          <div class="well" id="c1-fix-panel" style="display: none; gap: var(--space-md);">
+            <div class="btn-row" style="justify-content: space-between;">
+              <strong>第 2 步：不夠減怎麼辦？向整數 3 借 1 換成 7/7！</strong>
+              <button type="button" class="btn btn-secondary" onclick="triggerBorrowVisual()" id="borrow-btn">
+                把 3 又 4/7 借 1 變身
+              </button>
+            </div>
+            <div id="borrow-visual-box" class="label-text" style="font-size: var(--body-size); color: var(--on-surface);">
+              目前：<span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">4</span><span class="den">7</span></span></span>（4/7 減不掉 6/7，按上方按鈕借 1 看看！）
+            </div>
+            <div class="btn-row" style="align-items: end;">
+              <div class="field-group">
+                <label class="field-label" for="c1-ans-whole">正確答案的整數</label>
+                <input type="number" id="c1-ans-whole" class="pill-input small-num" min="0" max="10" inputmode="numeric">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="c1-ans-num">分子（分母為 7）</label>
+                <div class="btn-row">
+                  <input type="number" id="c1-ans-num" class="pill-input small-num" min="0" max="20" inputmode="numeric">
+                  <span style="font-weight: 900;">/ 7 公升</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="checkDetectiveFix(1)">提交正確答案</button>
+            </div>
+            <div class="feedback-box" id="c1-fix-fb" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Detective Case 2 & 3 side-by-side -->
+        <div class="card-grid">
+          <div class="card shadow-sky">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="badge">偵探案件 2・分母與進位迷思</span>
+              <span class="status-pill" id="case-2-pill">未破案</span>
+            </div>
+            <p class="prose">小美算 <span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">2</span><span class="den">5</span></span></span> + <span class="frac"><span class="num">4</span><span class="den">5</span></span> + <span class="frac"><span class="num">3</span><span class="den">5</span></span>，筆記本這樣寫：</p>
+            <div class="equation-chips">
+              <button type="button" class="eq-chip" onclick="catchErrorChip(2, 'left', this)">1 又 2/5 + 4/5 + 3/5</button>
+              <span>=</span>
+              <button type="button" class="eq-chip" id="c2-target-chip" onclick="catchErrorChip(2, 'bad', this)">1 又 9/15</button>
+            </div>
+            <div class="feedback-box" id="c2-catch-fb" role="status" aria-live="polite"></div>
+
+            <div class="well" id="c2-fix-panel" style="display: none; gap: var(--space-sm);">
+              <div class="btn-row" style="align-items: end;">
+                <div class="field-group">
+                  <label class="field-label" for="c2-ans-whole">正確整數</label>
+                  <input type="number" id="c2-ans-whole" class="pill-input small-num" min="0" max="10" inputmode="numeric">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="c2-ans-num">分子（分母 5）</label>
+                  <div class="btn-row">
+                    <input type="number" id="c2-ans-num" class="pill-input small-num" min="0" max="10" inputmode="numeric">
+                    <span style="font-weight: 900;">/ 5</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="checkDetectiveFix(2)">訂正</button>
+              </div>
+              <div class="feedback-box" id="c2-fix-fb" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="card shadow-grape">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="badge">偵探案件 3・整數盲區</span>
+              <span class="status-pill" id="case-3-pill">未破案</span>
+            </div>
+            <p class="prose">阿明要把 <span class="mixed"><span class="whole">4</span><span class="frac"><span class="num">2</span><span class="den">7</span></span></span> 換成假分數，他寫成：</p>
+            <div class="equation-chips">
+              <button type="button" class="eq-chip" onclick="catchErrorChip(3, 'left', this)">4 又 2/7</button>
+              <span>=</span>
+              <button type="button" class="eq-chip" id="c3-target-chip" onclick="catchErrorChip(3, 'bad', this)">6/7</button>
+            </div>
+            <div class="feedback-box" id="c3-catch-fb" role="status" aria-live="polite"></div>
+
+            <div class="well" id="c3-fix-panel" style="display: none; gap: var(--space-sm);">
+              <div class="btn-row" style="align-items: end;">
+                <div class="field-group">
+                  <label class="field-label" for="c3-ans-num">4 個 7/7 再加 2/7 = 幾個 1/7？</label>
+                  <div class="btn-row">
+                    <input type="number" id="c3-ans-num" class="pill-input small-num" min="0" max="60" inputmode="numeric">
+                    <span style="font-weight: 900;">/ 7</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="checkDetectiveFix(3)">訂正</button>
+              </div>
+              <div class="feedback-box" id="c3-fix-fb" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY & GOLDEN RULES -->
+    <section aria-labelledby="sum-title">
+      <div class="hero-panel">
+        <div class="section-header" style="margin-bottom: 0;">
+          <div>
+            <span class="badge">學習成果與三大黃金口訣</span>
+            <h2 class="section-title" id="sum-title" style="margin-top: var(--space-xs);">
+              你的分數冒險<em>徽章牆</em>
+            </h2>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="exportProgressReport()">
+              <i data-lucide="download" aria-hidden="true" width="18" height="18"></i>
+              下載學習紀錄
+            </button>
+            <button type="button" class="btn btn-quiet" id="reset-all-btn" onclick="resetAllProgress(this)">
+              清除進度重新練習
+            </button>
+          </div>
+        </div>
+
+        <div class="summary-badges">
+          <div class="badge-tile" id="sum-badge-1">
+            <div class="badge-icon-ring">
+              <i data-lucide="pie-chart" aria-hidden="true" width="26" height="26"></i>
+            </div>
+            <strong>切餅達人</strong>
+            <span class="label-text">看穿整數裡的單位分數</span>
+          </div>
+          <div class="badge-tile" id="sum-badge-2">
+            <div class="badge-icon-ring">
+              <i data-lucide="layers" aria-hidden="true" width="26" height="26"></i>
+            </div>
+            <strong>進位高手</strong>
+            <span class="label-text">分母不變，滿額換整數</span>
+          </div>
+          <div class="badge-tile" id="sum-badge-3">
+            <div class="badge-icon-ring">
+              <i data-lucide="flag" aria-hidden="true" width="26" height="26"></i>
+            </div>
+            <strong>題意翻譯官</strong>
+            <span class="label-text">分清時間快慢與包顆換算</span>
+          </div>
+          <div class="badge-tile" id="sum-badge-4">
+            <div class="badge-icon-ring">
+              <i data-lucide="shield-check" aria-hidden="true" width="26" height="26"></i>
+            </div>
+            <strong>首席小偵探</strong>
+            <span class="label-text">抓出借位與假分數陷阱</span>
+          </div>
+        </div>
+
+        <div class="card-grid" style="gap: var(--space-md);">
+          <div class="well">
+            <strong style="color: var(--primary);">口訣 1：整數藏著切好的分數</strong>
+            <p class="label-text" style="margin: 4px 0 0 0;">1 張切 5 份是 5/5，整數 3 就是 3 × 5 = 15 個 1/5，切開後再加原本的分子！</p>
+          </div>
+          <div class="well">
+            <strong style="color: var(--secondary);">口訣 2：分母是規格，滿額要進位</strong>
+            <p class="label-text" style="margin: 4px 0 0 0;">同分母相加減，分母規格不能改；分子滿分母就換 1 個整數，不夠減就向整數借 1！</p>
+          </div>
+          <div class="well">
+            <strong style="color: var(--on-surface);">口訣 3：先看單位與生活語意</strong>
+            <p class="label-text" style="margin: 4px 0 0 0;">比賽跑得「快」代表時間「少」；看到「1 包 10 顆」，先確認問的是「包」還是「顆」！</p>
+          </div>
+        </div>
+
+        <p class="label-text" style="margin: 0;">
+          資料來源：康軒版四年級上學期第九單元「同分母分數（N-4-5）」教學診斷與因材網「分數-卷一」補救架構。
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_STATE = {
+      pancake: { whole: 3, num: 4, den: 5, sliced: [false, false, false] },
+      waffles: [false, false, false, false, false, false, false, false, false, false, false, false],
+      carry: { scenarioIdx: 0, wholesCombined: false, slicesCombined: false, packedWholes: 0 },
+      snailOpCorrect: false,
+      snailPick: '',
+      marbleFei: 7,
+      casesCaught: [false, false, false],
+      casesSolved: [false, false, false],
+      badges: { s1: false, s2: false, s3: false, s4: false }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    const CARRY_SCENARIOS = [
+      {
+        title: `外婆做果醬`,
+        items: [
+          { label: `草莓`, whole: 2, num: 1, color: `var(--data-1)` },
+          { label: `檸檬汁`, whole: 0, num: 2, color: `var(--data-2)` },
+          { label: `砂糖`, whole: 0, num: 5, color: `var(--data-3)` }
+        ],
+        den: 3
+      },
+      {
+        title: `鮮奶茶特調`,
+        items: [
+          { label: `紅茶`, whole: 1, num: 4, color: `var(--data-1)` },
+          { label: `鮮奶`, whole: 2, num: 3, color: `var(--data-2)` }
+        ],
+        den: 5
+      },
+      {
+        title: `鬆餅派對`,
+        items: [
+          { label: `原味`, whole: 1, num: 3, color: `var(--data-1)` },
+          { label: `巧克力`, whole: 2, num: 5, color: `var(--data-2)` }
+        ],
+        den: 6
+      }
+    ];
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore storage error outside host
+      }
+    }
+
+    function showFeedback(id, type, text) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.className = `feedback-box show ${type}`;
+      box.textContent = text;
+    }
+
+    function clearFeedback(id) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.className = `feedback-box`;
+      box.textContent = ``;
+    }
+
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = (angleDeg - 90) * Math.PI / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function describeSector(cx, cy, r, startAngle, endAngle) {
+      const start = polarToCartesian(cx, cy, r, endAngle);
+      const end = polarToCartesian(cx, cy, r, startAngle);
+      const largeArc = endAngle - startAngle <= 180 ? `0` : `1`;
+      return `M ${cx} ${cy} L ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 0 ${end.x.toFixed(2)} ${end.y.toFixed(2)} Z`;
+    }
+
+    function buildPieSvg(den, filledCount, isSliced, fillToken, size) {
+      const s = size || 92;
+      const cx = s / 2;
+      const cy = s / 2;
+      const r = s * 0.42;
+      let inner = ``;
+
+      if (!isSliced && filledCount === den) {
+        inner += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fillToken}" stroke="var(--crust-stroke)" stroke-width="3" />`;
+        inner += `<circle cx="${cx - 10}" cy="${cy - 8}" r="3" fill="var(--scallion-dot)" />`;
+        inner += `<circle cx="${cx + 12}" cy="${cy + 6}" r="3" fill="var(--scallion-dot)" />`;
+        inner += `<circle cx="${cx - 4}" cy="${cy + 14}" r="3" fill="var(--scallion-dot)" />`;
+      } else {
+        inner += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2" />`;
+        for (let i = 0; i < den; i++) {
+          const a1 = (i * 360) / den;
+          const a2 = ((i + 1) * 360) / den;
+          const path = describeSector(cx, cy, r, a1, a2);
+          const sliceFill = i < filledCount ? fillToken : `var(--surface-container)`;
+          inner += `<path d="${path}" fill="${sliceFill}" stroke="var(--crust-stroke)" stroke-width="2" />`;
+        }
+      }
+      return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true">${inner}</svg>`;
+    }
+
+    /* ---------------- STATION 1: PANCAKES & WAFFLES ---------------- */
+    function renderPancakes() {
+      const { whole, num, den, sliced } = appState.pancake;
+      const gallery = document.getElementById(`pancake-gallery`);
+      const wholeRange = document.getElementById(`s1-whole-range`);
+      const denRange = document.getElementById(`s1-den-range`);
+      const numRange = document.getElementById(`s1-num-range`);
+      const wholeVal = document.getElementById(`s1-whole-val`);
+      const denVal = document.getElementById(`s1-den-val`);
+      const numVal = document.getElementById(`s1-num-val`);
+
+      if (wholeRange) wholeRange.value = whole;
+      if (denRange) denRange.value = den;
+      if (numRange) {
+        numRange.max = Math.max(1, den - 1);
+        numRange.value = num;
+      }
+      if (wholeVal) wholeVal.textContent = whole;
+      if (denVal) denVal.textContent = den;
+      if (numVal) numVal.textContent = num;
+
+      if (gallery) {
+        let html = ``;
+        for (let i = 0; i < whole; i++) {
+          const isCut = !!sliced[i];
+          const svg = buildPieSvg(den, den, isCut, isCut ? `var(--primary-container)` : `var(--pancake-fill)`, 92);
+          const cap = isCut ? `${den} 個 1/${den}` : `完整 1 張（點我切開）`;
+          html += `<button type="button" class="pancake-item ${isCut ? `sliced` : ``}" onclick="toggleSinglePancake(${i})" aria-label="第 ${i + 1} 張蔥油餅，${cap}">
+            ${svg}
+            <span class="pancake-caption">${cap}</span>
+          </button>`;
+        }
+        const partialSvg = buildPieSvg(den, num, true, `var(--primary)`, 92);
+        html += `<div class="pancake-item sliced" aria-label="剩下的 ${num}/${den} 張蔥油餅">
+          ${partialSvg}
+          <span class="pancake-caption">原本的 ${num} 個 1/${den}</span>
+        </div>`;
+        gallery.innerHTML = html;
+      }
+
+      const slicedCount = sliced.slice(0, whole).filter(Boolean).length;
+      const fromWholes = slicedCount * den;
+      const totalFromAll = whole * den + num;
+      const currentCounted = fromWholes + num;
+
+      const summary = document.getElementById(`s1-live-summary`);
+      if (summary) {
+        summary.innerHTML = `
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="label-text">已切開的完整張數</span>
+            <strong class="tabular-num">${slicedCount} / ${whole} 張（切出 ${fromWholes} 個 1/${den}）</strong>
+          </div>
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="label-text">加上原本多出的分子</span>
+            <strong class="tabular-num">+ ${num} 個 1/${den}</strong>
+          </div>
+          <div style="border-top: 2px dashed var(--outline-variant); padding-top: var(--space-sm); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="label-text">目前點數合計</span>
+            <div class="mixed lg">
+              <span class="whole">${whole}</span>
+              <span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">${slicedCount === whole ? totalFromAll : currentCounted}</span><span class="den">${den}</span></span>
+            </div>
+          </div>
+          <span class="status-pill ${slicedCount === whole ? `done` : `warn`}">
+            ${slicedCount === whole
+              ? `太棒了！${whole} × ${den} + ${num} = ${totalFromAll}，共有 ${totalFromAll} 個 1/${den}！`
+              : `還有 ${whole - slicedCount} 張整數沒切開，試著全部切開看看！`}
+          </span>
+        `;
+      }
+
+      const note = document.getElementById(`s1-myth-note`);
+      if (note) {
+        note.textContent = `如果只看旁邊的 ${num} 片，就等於忘記前面 ${whole} 張完整的餅！每切開 1 張，就會跑出 ${den} 個 1/${den} 喔。`;
+      }
+    }
+
+    function applyPancakePreset(whole, num, den, presetIdx) {
+      appState.pancake = {
+        whole,
+        num,
+        den,
+        sliced: Array(whole).fill(false)
+      };
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`s1-preset-${i}`);
+        if (btn) btn.classList.toggle(`active`, i === presetIdx);
+      }
+      renderPancakes();
+      saveState();
+    }
+
+    function onPancakeWholeSlider(val) {
+      const w = parseInt(val, 10) || 1;
+      appState.pancake.whole = w;
+      appState.pancake.sliced = Array(w).fill(false);
+      clearPresetHighlights();
+      renderPancakes();
+      saveState();
+    }
+
+    function onPancakeDenSlider(val) {
+      const d = parseInt(val, 10) || 2;
+      appState.pancake.den = d;
+      if (appState.pancake.num >= d) appState.pancake.num = d - 1;
+      clearPresetHighlights();
+      renderPancakes();
+      saveState();
+    }
+
+    function onPancakeNumSlider(val) {
+      const n = parseInt(val, 10) || 1;
+      appState.pancake.num = Math.min(n, appState.pancake.den - 1);
+      clearPresetHighlights();
+      renderPancakes();
+      saveState();
+    }
+
+    function clearPresetHighlights() {
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`s1-preset-${i}`);
+        if (btn) btn.classList.remove(`active`);
+      }
+    }
+
+    function toggleSinglePancake(idx) {
+      appState.pancake.sliced[idx] = !appState.pancake.sliced[idx];
+      renderPancakes();
+      saveState();
+    }
+
+    function sliceAllPancakes() {
+      appState.pancake.sliced = Array(appState.pancake.whole).fill(true);
+      renderPancakes();
+      saveState();
+    }
+
+    function resetPancakeSlices() {
+      appState.pancake.sliced = Array(appState.pancake.whole).fill(false);
+      renderPancakes();
+      saveState();
+    }
+
+    function renderWaffles() {
+      const trays = document.getElementById(`waffle-trays`);
+      const pill = document.getElementById(`waffle-count-pill`);
+      const count = appState.waffles.filter(Boolean).length;
+      if (pill) {
+        pill.textContent = `已塗色：${count} 塊（目標 11 塊）`;
+        pill.className = `status-pill ${count === 11 ? `done` : ``}`;
+      }
+      if (!trays) return;
+      const names = [`盤子 A`, `盤子 B`, `盤子 C`];
+      let html = ``;
+      for (let t = 0; t < 3; t++) {
+        let cells = ``;
+        for (let c = 0; c < 4; c++) {
+          const idx = t * 4 + c;
+          const filled = !!appState.waffles[idx];
+          cells += `<button type="button" class="waffle-cell ${filled ? `filled` : ``}" onclick="toggleWaffleCell(${idx})" aria-pressed="${filled}" aria-label="${names[t]} 第 ${c + 1} 塊">1/4</button>`;
+        }
+        html += `<div class="waffle-tray">
+          <strong>${names[t]}</strong>
+          <div class="waffle-grid">${cells}</div>
+        </div>`;
+      }
+      trays.innerHTML = html;
+    }
+
+    function toggleWaffleCell(idx) {
+      appState.waffles[idx] = !appState.waffles[idx];
+      renderWaffles();
+      saveState();
+    }
+
+    function clearWaffles() {
+      appState.waffles = Array(12).fill(false);
+      clearFeedback(`s1-feedback`);
+      renderWaffles();
+      saveState();
+    }
+
+    function checkStation1() {
+      const filledCount = appState.waffles.filter(Boolean).length;
+      const qTwo = parseInt((document.getElementById(`s1-q-two`) || {}).value, 10);
+      const qTotal = parseInt((document.getElementById(`s1-q-total`) || {}).value, 10);
+      const qNum = parseInt((document.getElementById(`s1-q-imp-num`) || {}).value, 10);
+      const qDen = parseInt((document.getElementById(`s1-q-imp-den`) || {}).value, 10);
+
+      if (filledCount !== 11) {
+        showFeedback(`s1-feedback`, `hint`, `先看看上面的鬆餅盤：2 又 3/4 盤需要塗滿 2 盤（8 塊）再加 3 塊，一共 11 塊喔！目前你塗了 ${filledCount} 塊。`);
+        return;
+      }
+      if (qTwo !== 8) {
+        showFeedback(`s1-feedback`, `hint`, `盤子 A 有 4 塊、盤子 B 有 4 塊，數數看兩盤共有幾個 1/4 盤呢？`);
+        return;
+      }
+      if (qTotal !== 11 || qNum !== 11 || qDen !== 4) {
+        showFeedback(`s1-feedback`, `hint`, `8 個再加上盤子 C 的 3 個，總共是 11 個 1/4 盤，所以假分數寫成 11 / 4 喔！`);
+        return;
+      }
+      appState.badges.s1 = true;
+      showFeedback(`s1-feedback`, `ok`, `太厲害了！你已經徹底看穿整數裡藏著的單位分數，成功拿到「切餅達人」徽章！`);
+      updateProgressUI();
+      saveState();
+    }
+
+    /* ---------------- STATION 2: CARRYING & ADDITION ---------------- */
+    function toggleMythPanel() {
+      const panel = document.getElementById(`myth-panel`);
+      const lbl = document.getElementById(`myth-toggle-label`);
+      if (!panel) return;
+      const open = panel.classList.toggle(`show`);
+      if (lbl) lbl.textContent = open ? `收合比較圖` : `展開比較圖`;
+    }
+
+    function selectCarryScenario(idx) {
+      appState.carry = {
+        scenarioIdx: idx,
+        wholesCombined: false,
+        slicesCombined: false,
+        packedWholes: 0
+      };
+      for (let i = 0; i < 3; i++) {
+        const chip = document.getElementById(`s2-sc-${i}`);
+        if (chip) chip.classList.toggle(`active`, i === idx);
+      }
+      renderCarryMachine();
+      saveState();
+    }
+
+    function renderCarryMachine() {
+      const sc = CARRY_SCENARIOS[appState.carry.scenarioIdx] || CARRY_SCENARIOS[0];
+      const ingBox = document.getElementById(`s2-ingredients-view`);
+      const tray = document.getElementById(`s2-result-tray`);
+      const btn1 = document.getElementById(`s2-step1-btn`);
+      const btn2 = document.getElementById(`s2-step2-btn`);
+      const btn3 = document.getElementById(`s2-step3-btn`);
+      const packLbl = document.getElementById(`s2-pack-label`);
+
+      let totalWholes = 0;
+      let totalSlices = 0;
+      sc.items.forEach(it => {
+        totalWholes += it.whole;
+        totalSlices += it.num;
+      });
+      const maxPackable = Math.floor(totalSlices / sc.den);
+
+      if (ingBox) {
+        let html = ``;
+        sc.items.forEach((it, idx) => {
+          let visuals = ``;
+          for (let w = 0; w < it.whole; w++) {
+            visuals += buildPieSvg(sc.den, sc.den, true, it.color, 64);
+          }
+          if (it.num > 0) {
+            visuals += buildPieSvg(sc.den, it.num, true, it.color, 64);
+          }
+          const labelFrac = it.whole > 0
+            ? `${it.whole} 又 ${it.num}/${sc.den}`
+            : `${it.num}/${sc.den}`;
+          html += `<div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+            <span class="label-text">${it.label}（${labelFrac}）</span>
+            <div style="display: flex; gap: 4px; flex-wrap: wrap;">${visuals}</div>
+          </div>`;
+          if (idx < sc.items.length - 1) {
+            html += `<span style="font-size: 1.5rem; font-weight: 900; color: var(--on-surface-variant);">+</span>`;
+          }
+        });
+        ingBox.innerHTML = html;
+      }
+
+      const { wholesCombined, slicesCombined, packedWholes } = appState.carry;
+      if (btn1) btn1.disabled = wholesCombined;
+      if (btn2) btn2.disabled = !wholesCombined || slicesCombined;
+      if (btn3) btn3.disabled = !slicesCombined || packedWholes >= maxPackable;
+      if (packLbl) packLbl.textContent = `3. 滿 ${sc.den} 片換 1 整塊！（已換 ${packedWholes}/${maxPackable}）`;
+
+      if (tray) {
+        if (!wholesCombined) {
+          tray.innerHTML = `<span class="label-text">步驟提示：請先點擊「1. 整數先集合」，把原本完整的披薩搬進拼盤！</span>`;
+          return;
+        }
+
+        const currentWholes = totalWholes + packedWholes;
+        const remainingSlices = totalSlices - packedWholes * sc.den;
+
+        let wholeSvgs = ``;
+        for (let i = 0; i < totalWholes; i++) {
+          wholeSvgs += buildPieSvg(sc.den, sc.den, true, `var(--secondary)`, 68);
+        }
+        for (let p = 0; p < packedWholes; p++) {
+          wholeSvgs += buildPieSvg(sc.den, sc.den, true, `var(--positive)`, 68);
+        }
+
+        let sliceSvgs = ``;
+        if (slicesCombined) {
+          const fullTrayCircles = Math.ceil(remainingSlices / sc.den);
+          let left = remainingSlices;
+          for (let c = 0; c < Math.max(1, fullTrayCircles); c++) {
+            const take = Math.min(sc.den, left);
+            sliceSvgs += buildPieSvg(sc.den, take, true, `var(--primary)`, 68);
+            left -= take;
+          }
+        }
+
+        const isHybrid = slicesCombined && remainingSlices >= sc.den;
+        const doneCarry = slicesCombined && remainingSlices < sc.den;
+
+        tray.innerHTML = `
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="btn-row" style="justify-content: space-between;">
+              <strong style="font-size: var(--subhead-size);">目前拼盤結果：
+                <span class="mixed lg">
+                  <span class="whole">${currentWholes}</span>
+                  ${slicesCombined && remainingSlices > 0
+                    ? `<span class="frac"><span class="num">${remainingSlices}</span><span class="den">${sc.den}</span></span>`
+                    : ``}
+                </span>
+              </strong>
+              ${isHybrid ? `<span class="status-pill warn">發現混血分數！還有 ${remainingSlices} 片，滿 ${sc.den} 片可以換整數！</span>` : ``}
+              ${doneCarry ? `<span class="status-pill done">進位完成！這就是最正確的帶分數！</span>` : ``}
+            </div>
+            <div class="pizza-tray">
+              ${wholeSvgs}
+              ${sliceSvgs}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function carryStepCombineWholes() {
+      appState.carry.wholesCombined = true;
+      renderCarryMachine();
+      saveState();
+    }
+
+    function carryStepCombineSlices() {
+      appState.carry.slicesCombined = true;
+      renderCarryMachine();
+      saveState();
+    }
+
+    function carryPackOneWhole() {
+      const sc = CARRY_SCENARIOS[appState.carry.scenarioIdx] || CARRY_SCENARIOS[0];
+      let totalSlices = 0;
+      sc.items.forEach(it => { totalSlices += it.num; });
+      const maxPackable = Math.floor(totalSlices / sc.den);
+      if (appState.carry.packedWholes < maxPackable) {
+        appState.carry.packedWholes += 1;
+        renderCarryMachine();
+        saveState();
+      }
+    }
+
+    function resetCarryMachine() {
+      appState.carry.wholesCombined = false;
+      appState.carry.slicesCombined = false;
+      appState.carry.packedWholes = 0;
+      renderCarryMachine();
+      saveState();
+    }
+
+    function checkStation2() {
+      const s1 = parseInt((document.getElementById(`s2-q-step1`) || {}).value, 10);
+      const s2n = parseInt((document.getElementById(`s2-q-step2-num`) || {}).value, 10);
+      const s3w = parseInt((document.getElementById(`s2-q-step3-whole`) || {}).value, 10);
+      const s3r = parseInt((document.getElementById(`s2-q-step3-rem`) || {}).value, 10);
+      const fw = parseInt((document.getElementById(`s2-q-final-whole`) || {}).value, 10);
+      const fn = parseInt((document.getElementById(`s2-q-final-num`) || {}).value, 10);
+
+      if (s1 !== 3) {
+        showFeedback(`s2-feedback`, `hint`, `先看步驟 1：整數 1 + 2 等於多少呢？`);
+        return;
+      }
+      if (s2n !== 8) {
+        showFeedback(`s2-feedback`, `hint`, `步驟 2：3 個 1/6 加上 5 個 1/6，分子 3 + 5 等於 8 喔（分母不變）！`);
+        return;
+      }
+      if (s3w !== 1 || s3r !== 2) {
+        showFeedback(`s2-feedback`, `hint`, `步驟 3：8/6 裡面拿 6 個 1/6 換成整數 1，還會剩下 8 − 6 = 2 個 1/6 喔！`);
+        return;
+      }
+      if (fw !== 4 || fn !== 2) {
+        showFeedback(`s2-feedback`, `hint`, `步驟 4：把步驟 1 的整數 3，加上步驟 3 變出來的 1 又 2/6，整數 3 + 1 = 4，答案是 4 又 2/6！`);
+        return;
+      }
+      appState.badges.s2 = true;
+      showFeedback(`s2-feedback`, `ok`, `太棒了！分母不變、滿額進位一次到位！你獲得了「進位高手」徽章！`);
+      updateProgressUI();
+      saveState();
+    }
+
+    /* ---------------- STATION 3: SNAIL RACE & MARBLES ---------------- */
+    function guessSnailOp(choice) {
+      const addBtn = document.getElementById(`snail-guess-add`);
+      const subBtn = document.getElementById(`snail-guess-sub`);
+      if (addBtn) addBtn.classList.toggle(`active`, choice === `add`);
+      if (subBtn) subBtn.classList.toggle(`active`, choice === `sub`);
+
+      if (choice === `add`) {
+        appState.snailOpCorrect = false;
+        showFeedback(`snail-op-feedback`, `hint`, `再想一想喔！如果體育課跑 100 公尺，你比小明「快」2 秒，你是先到還是後到？花的時間比較少，要用減法才對！`);
+      } else {
+        appState.snailOpCorrect = true;
+        showFeedback(`snail-op-feedback`, `ok`, `沒錯！跑得「快」代表花的時間更「少」，所以乙花了 1 又 3/4 − 3/4 = 1 小時。快來播放賽跑線段動畫！`);
+      }
+      saveState();
+    }
+
+    function runSnailRace() {
+      const barA = document.getElementById(`bar-snail-a`);
+      const barB = document.getElementById(`bar-snail-b`);
+      const barC = document.getElementById(`bar-snail-c`);
+      const lblB = document.getElementById(`time-snail-b`);
+      const lblC = document.getElementById(`time-snail-c`);
+
+      if (barA && barB && barC) {
+        barA.style.width = `0%`;
+        barB.style.width = `0%`;
+        barC.style.width = `0%`;
+        setTimeout(() => {
+          barB.style.width = `45%`;  // 1 hr out of 2.25
+          barA.style.width = `78%`;  // 1.75 hr
+          barC.style.width = `90%`;  // 2 hr
+        }, 60);
+      }
+      if (lblB) lblB.textContent = `1 小時（最快）`;
+      if (lblC) lblC.textContent = `2 小時（最久）`;
+    }
+
+    function pickSlowestSnail(pick) {
+      appState.snailPick = pick;
+      [`a`, `b`, `c`].forEach(k => {
+        const card = document.getElementById(`snail-pick-${k}`);
+        if (card) card.classList.toggle(`selected`, k === pick);
+      });
+      saveState();
+    }
+
+    function renderMarbles() {
+      const fei = appState.marbleFei;
+      const jie = Math.min(10, fei + 1);
+      const slider = document.getElementById(`marble-fei-slider`);
+      const readout = document.getElementById(`marble-fei-readout`);
+      const jieLbl = document.getElementById(`marble-jie-label`);
+      const boxFei = document.getElementById(`marble-box-fei`);
+      const boxJie = document.getElementById(`marble-box-jie`);
+
+      if (slider) slider.value = fei;
+      if (readout) readout.textContent = `${fei}/10 包 = ${fei} 顆`;
+      if (jieLbl) jieLbl.textContent = `阿杰的彈珠盒（${jie}/10 包 = ${jie} 顆）`;
+
+      if (boxFei) {
+        let html = ``;
+        for (let i = 0; i < 10; i++) {
+          html += `<div class="marble-dot ${i < fei ? `filled-pink` : ``}" aria-hidden="true"></div>`;
+        }
+        boxFei.innerHTML = html;
+      }
+      if (boxJie) {
+        let html = ``;
+        for (let i = 0; i < 10; i++) {
+          let cls = ``;
+          if (i < fei) cls = `filled-grape`;
+          else if (i < jie) cls = `filled-extra`;
+          html += `<div class="marble-dot ${cls}" aria-hidden="true"></div>`;
+        }
+        boxJie.innerHTML = html;
+      }
+    }
+
+    function onMarbleSlider(val) {
+      appState.marbleFei = parseInt(val, 10) || 7;
+      renderMarbles();
+      saveState();
+    }
+
+    function resetMarbleToProblem() {
+      appState.marbleFei = 7;
+      renderMarbles();
+      saveState();
+    }
+
+    function checkStation3() {
+      const feiAns = parseInt((document.getElementById(`s3-q-fei`) || {}).value, 10);
+      const jieAns = parseInt((document.getElementById(`s3-q-jie`) || {}).value, 10);
+
+      if (appState.snailPick !== `c`) {
+        showFeedback(`s3-feedback`, `hint`, `先看看蝸牛賽跑線段圖：乙花 1 小時、甲花 1 又 3/4 小時，丙是乙的 2 倍（2 小時），所以誰花「最多」時間呢？請點選那隻蝸牛！`);
+        return;
+      }
+      if (feiAns !== 7 || jieAns !== 8) {
+        showFeedback(`s3-feedback`, `hint`, `把彈珠盒撥回 7/10 包看看：1 包有 10 顆，7/10 包就是 7 顆，阿杰多 1/10 包就是 8 顆喔！`);
+        return;
+      }
+      appState.badges.s3 = true;
+      showFeedback(`s3-feedback`, `ok`, `太棒了！你同時搞懂了「越快時間越少」和「包與顆的雙重單位」，獲得「題意翻譯官」徽章！`);
+      updateProgressUI();
+      saveState();
+    }
+
+    /* ---------------- STATION 4: DETECTIVE ---------------- */
+    function catchErrorChip(caseNum, part, btn) {
+      const isTarget = (caseNum === 1 && part === `swap`) ||
+                       (caseNum === 2 && part === `bad`) ||
+                       (caseNum === 3 && part === `bad`);
+
+      if (!isTarget) {
+        if (btn) btn.classList.add(`safe`);
+        const hints = {
+          1: `這部分沒問題喔！再看看減法那裡：4/7 減得掉 6/7 嗎？小強是不是偷偷把兩個分數倒過來減了？`,
+          2: `題目左邊沒錯，錯在右邊算出的結果喔！`,
+          3: `題目左邊沒錯，阿明把整數 4 搞丟了，點右邊的錯誤結果吧！`
+        };
+        showFeedback(`c${caseNum}-catch-fb`, `hint`, hints[caseNum]);
+        return;
+      }
+
+      if (btn) btn.classList.add(`caught`);
+      appState.casesCaught[caseNum - 1] = true;
+
+      const catchMsgs = {
+        1: `抓到了！4/7 不夠減 6/7，絕對不能隨便倒過來寫成 6/7 − 4/7！請在下方幫他借位訂正。`,
+        2: `抓到了！分母不能相加成 15，而且分數滿 5/5 要進位成整數！請在下方寫出正確答案。`,
+        3: `抓到了！阿明把整數 4 當成 4 個 1/7，忘記每個整數 1 其實有 7 個 1/7！請在下方訂正。`
+      };
+      showFeedback(`c${caseNum}-catch-fb`, `ok`, catchMsgs[caseNum]);
+
+      const fixPanel = document.getElementById(`c${caseNum}-fix-panel`);
+      if (fixPanel) fixPanel.style.display = `grid`;
+      saveState();
+    }
+
+    function triggerBorrowVisual() {
+      const box = document.getElementById(`borrow-visual-box`);
+      const btn = document.getElementById(`borrow-btn`);
+      if (box) {
+        box.innerHTML = `變身成功：<span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">4</span><span class="den">7</span></span></span> = 2 + <span class="frac"><span class="num">7</span><span class="den">7</span></span> + <span class="frac"><span class="num">4</span><span class="den">7</span></span> = <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">11</span><span class="den">7</span></span></span>（現在 11/7 夠減 6/7 了！）`;
+      }
+      if (btn) btn.disabled = true;
+    }
+
+    function checkDetectiveFix(caseNum) {
+      if (caseNum === 1) {
+        const w = parseInt((document.getElementById(`c1-ans-whole`) || {}).value, 10);
+        const n = parseInt((document.getElementById(`c1-ans-num`) || {}).value, 10);
+        if (w !== 1 || n !== 5) {
+          showFeedback(`c1-fix-fb`, `hint`, `借 1 後變成 2 又 11/7 − 1 又 6/7：整數 2 − 1 = 1，分子 11 − 6 = 5，再算算看！`);
+          return;
+        }
+        appState.casesSolved[0] = true;
+        showFeedback(`c1-fix-fb`, `ok`, `案件 1 破獲！正確答案是 1 又 5/7 公升！`);
+      } else if (caseNum === 2) {
+        const w = parseInt((document.getElementById(`c2-ans-whole`) || {}).value, 10);
+        const n = parseInt((document.getElementById(`c2-ans-num`) || {}).value, 10);
+        if (w !== 2 || n !== 4) {
+          showFeedback(`c2-fix-fb`, `hint`, `分母維持 5，分子 2 + 4 + 3 = 9，9/5 可以換成 1 又 4/5，加上原本的整數 1 等於多少呢？`);
+          return;
+        }
+        appState.casesSolved[1] = true;
+        showFeedback(`c2-fix-fb`, `ok`, `案件 2 破獲！正確答案是 2 又 4/5！`);
+      } else if (caseNum === 3) {
+        const n = parseInt((document.getElementById(`c3-ans-num`) || {}).value, 10);
+        if (n !== 30) {
+          showFeedback(`c3-fix-fb`, `hint`, `整數 4 等於 4 × 7 = 28 個 1/7，再加上原本的 2 個 1/7，共有幾個呢？`);
+          return;
+        }
+        appState.casesSolved[2] = true;
+        showFeedback(`c3-fix-fb`, `ok`, `案件 3 破獲！4 又 2/7 = 30/7！`);
+      }
+
+      if (appState.casesSolved.every(Boolean)) {
+        appState.badges.s4 = true;
+      }
+      updateProgressUI();
+      saveState();
+    }
+
+    /* ---------------- PROGRESS, SUMMARY & PERSISTENCE ---------------- */
+    function updateProgressUI() {
+      const b = appState.badges;
+      const list = [b.s1, b.s2, b.s3, b.s4];
+      const doneCount = list.filter(Boolean).length;
+
+      const lbl = document.getElementById(`overall-progress-label`);
+      const fill = document.getElementById(`overall-progress-fill`);
+      const bar = document.getElementById(`overall-progressbar`);
+      if (lbl) lbl.textContent = `已完成 ${doneCount} / 4 個關卡`;
+      if (fill) fill.style.width = `${(doneCount / 4) * 100}%`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(doneCount));
+
+      list.forEach((done, i) => {
+        const idx = i + 1;
+        const navCard = document.getElementById(`nav-card-${idx}`);
+        const navPill = document.getElementById(`nav-status-${idx}`);
+        const secPill = document.getElementById(`s${idx}-badge-pill`);
+        const sumTile = document.getElementById(`sum-badge-${idx}`);
+
+        if (navCard) navCard.classList.toggle(`completed`, done);
+        if (navPill) {
+          navPill.textContent = done ? `已破關` : `待挑戰`;
+          navPill.className = `status-pill ${done ? `done` : ``}`;
+        }
+        if (secPill && idx < 4) {
+          secPill.textContent = done ? `關卡 ${idx}：已完成` : `關卡 ${idx}：進行中`;
+          secPill.className = `status-pill ${done ? `done` : ``}`;
+        }
+        if (sumTile) sumTile.classList.toggle(`earned`, done);
+      });
+
+      const solvedCount = appState.casesSolved.filter(Boolean).length;
+      const s4Pill = document.getElementById(`s4-badge-pill`);
+      if (s4Pill) {
+        s4Pill.textContent = b.s4 ? `關卡 4：3 / 3 案全破` : `關卡 4：${solvedCount} / 3 案破獲`;
+        s4Pill.className = `status-pill ${b.s4 ? `done` : ``}`;
+      }
+      appState.casesSolved.forEach((solved, i) => {
+        const cp = document.getElementById(`case-${i + 1}-pill`);
+        if (cp) {
+          cp.textContent = solved ? `已破案` : `未破案`;
+          cp.className = `status-pill ${solved ? `done` : ``}`;
+        }
+      });
+    }
+
+    function exportProgressReport() {
+      const b = appState.badges;
+      const lines = [
+        `同分母分數大冒險（N-4-5）學習成果報告`,
+        `========================================`,
+        `關卡 1（切餅達人 - 帶分數與假分數）：${b.s1 ? `已破關` : `練習中`}`,
+        `關卡 2（進位高手 - 同分母加法進位）：${b.s2 ? `已破關` : `練習中`}`,
+        `關卡 3（題意翻譯官 - 賽跑與彈珠包）：${b.s3 ? `已破關` : `練習中`}`,
+        `關卡 4（首席小偵探 - 算式抓錯訂正）：${b.s4 ? `已破關` : `練習中`}`,
+        `----------------------------------------`,
+        `三大黃金口訣：`,
+        `1. 整數藏著切好的單位分數，切開後再加分子。`,
+        `2. 同分母相加減，分母規格不變；滿額換整數，不夠向整數借 1。`,
+        `3. 比賽「快」代表時間「少」；離散量先分清「包」與「顆」。`
+      ];
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fraction_adventure_report.txt`
+        });
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清除全部紀錄`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `清除進度重新練習`;
+      }
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      [`s1-q-two`, `s1-q-total`, `s1-q-imp-num`, `s1-q-imp-den`,
+       `s2-q-step1`, `s2-q-step2-num`, `s2-q-step3-whole`, `s2-q-step3-rem`, `s2-q-final-whole`, `s2-q-final-num`,
+       `s3-q-fei`, `s3-q-jie`, `c1-ans-whole`, `c1-ans-num`, `c2-ans-whole`, `c2-ans-num`, `c3-ans-num`].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = ``;
+      });
+      [`s1-feedback`, `s2-feedback`, `s3-feedback`, `snail-op-feedback`,
+       `c1-catch-fb`, `c1-fix-fb`, `c2-catch-fb`, `c2-fix-fb`, `c3-catch-fb`, `c3-fix-fb`].forEach(clearFeedback);
+      [`c1-fix-panel`, `c2-fix-panel`, `c3-fix-panel`].forEach(id => {
+        const p = document.getElementById(id);
+        if (p) p.style.display = `none`;
+      });
+      document.querySelectorAll(`.eq-chip`).forEach(c => c.classList.remove(`caught`, `safe`));
+      const borrowBtn = document.getElementById(`borrow-btn`);
+      if (borrowBtn) borrowBtn.disabled = false;
+      const borrowBox = document.getElementById(`borrow-visual-box`);
+      if (borrowBox) {
+        borrowBox.innerHTML = `目前：<span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">4</span><span class="den">7</span></span></span>（4/7 減不掉 6/7，按上方按鈕借 1 看看！）`;
+      }
+      const addBtn = document.getElementById(`snail-guess-add`);
+      const subBtn = document.getElementById(`snail-guess-sub`);
+      if (addBtn) addBtn.classList.remove(`active`);
+      if (subBtn) subBtn.classList.remove(`active`);
+      [`bar-snail-a`, `bar-snail-b`, `bar-snail-c`].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.style.width = `0%`;
+      });
+      const lblB = document.getElementById(`time-snail-b`);
+      const lblC = document.getElementById(`time-snail-c`);
+      if (lblB) lblB.textContent = `？小時`;
+      if (lblC) lblC.textContent = `？小時`;
+      for (let i = 0; i < 3; i++) {
+        const pBtn = document.getElementById(`s1-preset-${i}`);
+        if (pBtn) pBtn.classList.toggle(`active`, i === 0);
+        const sBtn = document.getElementById(`s2-sc-${i}`);
+        if (sBtn) sBtn.classList.toggle(`active`, i === 0);
+      }
+      pickSlowestSnail(``);
+      renderAll();
+      saveState();
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      appState = {
+        ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+        ...saved,
+        pancake: { ...DEFAULT_STATE.pancake, ...(saved.pancake || {}) },
+        carry: { ...DEFAULT_STATE.carry, ...(saved.carry || {}) },
+        badges: { ...DEFAULT_STATE.badges, ...(saved.badges || {}) }
+      };
+      if (appState.snailPick) pickSlowestSnail(appState.snailPick);
+      appState.casesCaught.forEach((caught, i) => {
+        if (caught) {
+          const fp = document.getElementById(`c${i + 1}-fix-panel`);
+          const tc = document.getElementById(`c${i + 1}-target-chip`);
+          if (fp) fp.style.display = `grid`;
+          if (tc) tc.classList.add(`caught`);
+        }
+      });
+    }
+
+    function renderAll() {
+      renderPancakes();
+      renderWaffles();
+      renderCarryMachine();
+      renderMarbles();
+      updateProgressUI();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
